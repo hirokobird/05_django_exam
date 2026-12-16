@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="ja">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>第5回小テスト｜Django 実技試験（事前準備）</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="css/test_5th_2.css" />
+</head>
+
+<body>
+  <div class="exam-shell">
+    <div class="reading-toolbar" role="group" aria-label="文字サイズの調整">
+      <span class="reading-toolbar__label">文字サイズ</span>
+      <div class="reading-toolbar__buttons" aria-label="サイズを選択">
+        <button type="button" class="reading-toolbar__button" data-reader-size="100" aria-pressed="true">標準</button>
+        <button type="button" class="reading-toolbar__button" data-reader-size="115" aria-pressed="false">大きめ</button>
+        <button type="button" class="reading-toolbar__button" data-reader-size="130" aria-pressed="false">特大</button>
+      </div>
+      <output class="reading-toolbar__status" id="readerSizeStatus" aria-live="polite">100%</output>
+    </div>
+
+    <header class="hero">
+      <div class="kicker">QUIZ 05 · DJANGO PRACTICAL EXAM · PROJECT SETUP</div>
+      <h1>
+        第5回小テスト
+        <br />
+        Django アプリケーション実装課題（事前準備）
+      </h1>
+      <p class="hero-copy">
+        試験開始前に、以下の手順でDjangoプロジェクト「minitest」とアプリ「taskapp」の初期構成を完了させてください。
+        <br />
+        実技課題のページは、試験開始時間になるまでリンクを開かず待機すること。
+      </p>
+      <div class="meta-row">
+        <span class="meta-chip">
+          <b>PHASE</b>
+          試験開始前に完了
+        </span>
+        <span class="meta-chip">
+          <b>PROJECT</b>
+          minitest
+        </span>
+        <span class="meta-chip">
+          <b>APP</b>
+          taskapp
+        </span>
+      </div>
+    </header>
+
+    <div class="section-title" id="prep">
+      <h2>事前準備</h2>
+      <span>PROJECT SETUP · 試験開始前に完了しておく</span>
+    </div>
+    <section class="prep">
+      <div class="notice">
+        <strong>環境について：</strong>
+        この試験は仮想環境の新規作成と、Django並びに関連ライブラリのインストール時間を考慮していません。授業で使用した仮想環境もしくは、各PCの実環境に用意されたPython / Djangoをそのまま使用してください。
+      </div>
+      <div class="prep-grid">
+        <div>
+          <p><strong>1. 作業用フォルダを作成し、VS Codeで開く</strong></p>
+          <p>
+            任意の場所に試験用の空フォルダ
+            <code class="inline">test_202612</code>
+            を作成し、そのフォルダをVS Codeで開きなさい。
+          </p>
+          <div class="info-box">
+            以降のコマンドは、作成した空フォルダ
+            <code class="inline">test_202612</code>
+            をVS Codeのワークスペースに追加し、ターミナルでカレントディレクトリが
+            <code class="inline">test_202612</code>になっている状態で実行してください。
+          </div>
+
+          <p><strong>2. Djangoプロジェクトを新規作成する</strong></p>
+          <div class="codebox">
+            <div class="codebar">
+              <span>Terminal</span>
+              <button class="copy" type="button">コピーする</button>
+            </div>
+            <pre><code>django-admin startproject minitest</code></pre>
+          </div>
+          <p>
+            実行後、作業フォルダ内に
+            <code class="inline">minitest</code>
+            フォルダが作成されていることを確認すること。<br />
+            上のコマンドで実行できない場合は
+            <code class="inline">python -m django startproject minitest</code>
+            と入力してください。
+          </p>
+
+          <p><strong>3. プロジェクトフォルダへ移動する</strong></p>
+          <div class="codebox">
+            <div class="codebar">
+              <span>Terminal</span>
+              <button class="copy" type="button">コピーする</button>
+            </div>
+            <pre><code>cd minitest</code></pre>
+          </div>
+          <p>
+            以降の
+            <code class="inline">manage.py</code>
+            を使うコマンドは、この
+            <code class="inline">minitest</code>
+            フォルダ内で実行すること。
+          </p>
+
+          <p><strong>4. taskapp を作成する</strong></p>
+          <div class="codebox">
+            <div class="codebar">
+              <span>Terminal</span>
+              <button class="copy" type="button">コピーする</button>
+            </div>
+            <pre><code>python manage.py startapp taskapp</code></pre>
+          </div>
+        </div>
+
+        <div>
+          <p><strong>5. アプリをプロジェクトへ登録する</strong></p>
+          <p>
+            <code class="inline">minitest/settings.py</code>
+            を開き、
+            <code class="inline">INSTALLED_APPS</code>
+            に
+            <code class="inline">'taskapp'</code>
+            を追加すること。
+          </p>
+
+          <p><strong>6. 言語とタイムゾーンを設定する</strong></p>
+          <p>
+            <code class="inline">minitest/settings.py</code> の
+            <code class="inline">LANGUAGE_CODE</code> を <code class="inline">'ja'</code>、
+            <code class="inline">TIME_ZONE</code> を <code class="inline">'Asia/Tokyo'</code>
+            に変更すること。既存の設定項目は削除しないでください。
+          </p>
+
+          <p><strong>7. 空ファイルとテンプレート用フォルダを作成する</strong></p>
+          <p>
+            <code class="inline">taskapp</code> フォルダ内に、次の空ファイルとフォルダをあらかじめ作成しておくこと。
+          </p>
+          <ul>
+            <li>空ファイル：<code class="inline">taskapp/forms.py</code></li>
+            <li>空ファイル：<code class="inline">taskapp/urls.py</code></li>
+            <li>フォルダ：<code class="inline">taskapp/templates/taskapp/</code>（2重階層）</li>
+          </ul>
+
+          <pre class="path-card tree">
+作業フォルダ/
+└── minitest/
+    ├── manage.py
+    ├── minitest/
+    │   ├── settings.py
+    │   └── urls.py
+    └── taskapp/
+        ├── templates/
+        │   └── taskapp/
+        ├── forms.py
+        ├── models.py
+        ├── urls.py
+        └── views.py</pre>
+
+          <div class="info-box">
+            <code>django-admin startproject minitest</code>
+            を実行すると、作業フォルダ内に
+            <code>minitest</code>
+            フォルダが作成されます。その後、必ず
+            <code>cd minitest</code>
+            で移動してから
+            <code>manage.py</code>
+            を使うコマンドを実行してください。
+          </div>
+
+          <div class="notice">
+            <strong>事前準備完了後について：</strong>
+            上記 1〜7 の構成が完成したら、試験開始の合図があるまで待機してください。実技課題のリンクは試験開始時間になるまでクリックしないでください。
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <p class="footer">第5回小テスト · Django 実技試験（事前準備）</p>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+      // コードコピーボタン
+      const copyButtons = [...document.querySelectorAll(".copy")];
+      copyButtons.forEach((btn) =>
+        btn.addEventListener("click", async () => {
+          const text = btn
+            .closest(".codebox")
+            .querySelector("pre code").textContent;
+          try {
+            if (navigator.clipboard && window.isSecureContext) {
+              await navigator.clipboard.writeText(text);
+            } else {
+              const ta = document.createElement("textarea");
+              ta.value = text;
+              ta.style.position = "fixed";
+              ta.style.left = "-9999px";
+              document.body.appendChild(ta);
+              ta.select();
+              document.execCommand("copy");
+              ta.remove();
+            }
+            const old = btn.textContent;
+            btn.textContent = "コピー完了";
+            btn.classList.add("ok");
+            setTimeout(() => {
+              btn.textContent = old;
+              btn.classList.remove("ok");
+            }, 1200);
+          } catch (e) {
+            btn.textContent = "ERROR";
+            setTimeout(() => (btn.textContent = "コピーする"), 1200);
+          }
+        })
+      );
+    })();
+  </script>
+
+  <script>
+    // 文字サイズ変更（ブラウザローカル保存のみ）
+    (() => {
+      const buttons = [...document.querySelectorAll("[data-reader-size]")];
+      const status = document.getElementById("readerSizeStatus");
+      const storageKey = "django-quiz05-text-size";
+      const allowed = new Set(["100", "115", "130"]);
+
+      function applySize(value) {
+        const size = allowed.has(String(value)) ? String(value) : "100";
+        document.documentElement.style.setProperty(
+          "--reader-scale",
+          String(Number(size) / 100)
+        );
+        buttons.forEach((button) =>
+          button.setAttribute(
+            "aria-pressed",
+            String(button.dataset.readerSize === size)
+          )
+        );
+        status.value = size + "%";
+        status.textContent = size + "%";
+        try {
+          localStorage.setItem(storageKey, size);
+        } catch (e) { }
+      }
+
+      let initial = "100";
+      try {
+        initial = localStorage.getItem(storageKey) || "100";
+      } catch (e) { }
+      applySize(initial);
+      buttons.forEach((button) =>
+        button.addEventListener("click", () =>
+          applySize(button.dataset.readerSize)
+        )
+      );
+    })();
+  </script>
+</body>
+
+</html>

@@ -1,0 +1,831 @@
+<!doctype html>
+<html lang="ja">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>第5回小テスト｜Django 実技試験</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="css/test_5th_2.css" />
+</head>
+
+<body>
+
+  <!--
+  <div class="page-drop-overlay" id="pageDropOverlay" role="status" aria-live="polite" aria-hidden="true">
+    <div class="page-drop-overlay__panel">
+      <svg class="page-drop-overlay__icon" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+        <rect x="10" y="8" width="44" height="48" rx="9" stroke="currentColor" stroke-width="3" />
+        <path d="M32 44V21m0 0-9 9m9-9 9 9" stroke="currentColor" stroke-width="3.7" stroke-linecap="round"
+          stroke-linejoin="round" />
+      </svg>
+      <p class="page-drop-overlay__heading">ZIPファイルをドロップ</p>
+      <p class="page-drop-overlay__detail">このページのどこでも受け付けます。<br />選択後、提出フォームでファイル名を確認してください。</p>
+      <span class="page-drop-overlay__hint">ドロップだけでは送信されません</span>
+    </div>
+  </div>
+  -->
+
+  <div class="exam-shell">
+    <div class="reading-toolbar" role="group" aria-label="文字サイズの調整">
+      <span class="reading-toolbar__label">文字サイズ</span>
+      <div class="reading-toolbar__buttons" aria-label="サイズを選択">
+        <button type="button" class="reading-toolbar__button" data-reader-size="100" aria-pressed="true">標準</button>
+        <button type="button" class="reading-toolbar__button" data-reader-size="115" aria-pressed="false">大きめ</button>
+        <button type="button" class="reading-toolbar__button" data-reader-size="130" aria-pressed="false">特大</button>
+      </div>
+      <output class="reading-toolbar__status" id="readerSizeStatus" aria-live="polite">100%</output>
+    </div>
+
+    <header class="hero">
+      <div class="kicker">QUIZ 05 · DJANGO PRACTICAL EXAM</div>
+      <h1>
+        第5回小テスト
+        <br />
+        Django アプリケーション実装課題
+      </h1>
+      <p class="hero-copy">
+        事前準備で作成したDjangoプロジェクトに、「タスク管理ミニ機能（taskapp）」をクラスベースビュー（CBV）で実装しなさい。
+        <br />
+        Webブラウザ上でデータの登録と一覧表示が正常に行える状態まで完成させること。
+      </p>
+      <div class="meta-row">
+        <span class="meta-chip">
+          <b>TIME</b>
+          60分
+        </span>
+        <!-- <span class="meta-chip">
+          <b>STYLE</b>
+          CBV（クラスベースビュー）
+        </span> -->
+        <span class="meta-chip">
+          <b>REFERENCE</b>
+          テキスト参照可
+        </span>
+        <span class="meta-chip">
+          <b>SCOPE</b>
+          登録 + 一覧表示
+        </span>
+      </div>
+    </header>
+
+    <nav class="quicknav" aria-label="問題ナビゲーション">
+      <a href="#task1">Task 1</a>
+      <a href="#task2">Task 2</a>
+      <a href="#task3">Task 3</a>
+      <a href="#task4">Task 4</a>
+      <a href="#task5">Task 5</a>
+      <a href="#finalcheck">提出前確認</a>
+    </nav>
+
+    <div class="section-title">
+      <h2>実技課題</h2>
+      <span>IMPLEMENTATION · 試験時間 60分</span>
+    </div>
+
+    <article class="mission" id="task1">
+      <div class="mission-head">
+        <div class="mission-no">01</div>
+        <div class="mission-name">
+          <small>MODEL &amp; DATABASE</small>
+          <h3>モデルの作成とマイグレーション</h3>
+        </div>
+      </div>
+      <div class="mission-body">
+        <!-- <div class="ref-tag">リスト7.8 [p.192] / マイグレーションコマンド [p.193] <br>
+          （参考：リスト3.2 [p.77]）</div> -->
+        <p>
+          <code>taskapp/models.py</code>
+          に、次の仕様を満たす
+          <code>Task</code>
+          モデルを定義し、データベースへ反映させなさい。
+        </p>
+        <table class="spec">
+          <thead>
+            <tr>
+              <th>項目</th>
+              <th>フィールド名</th>
+              <th>仕様</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>タイトル</td>
+              <td><code>title</code></td>
+              <td>文字列型（<code>CharField</code>）、最大50文字</td>
+            </tr>
+            <tr>
+              <td>期限</td>
+              <td><code>due_date</code></td>
+              <td>日付型（<code>DateField</code>）</td>
+            </tr>
+            <tr>
+              <td>完了状態</td>
+              <td><code>is_completed</code></td>
+              <td>
+                真偽値型（<code>BooleanField</code>）、デフォルト値は
+                <code>False</code>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="requirement">
+          <div>
+            <code>__str__</code>
+            メソッドを定義し、オブジェクトの文字列表現として
+            <code>title</code>
+            を返すこと。
+          </div>
+        </div>
+        <div class="requirement">
+          <div>
+            モデル定義後、
+            <code>makemigrations</code>
+            と
+            <code>migrate</code>
+            を実行してテーブルを作成すること。
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="mission" id="task2">
+      <div class="mission-head">
+        <div class="mission-no">02</div>
+        <div class="mission-name">
+          <small>MODELFORM</small>
+          <h3>入力フォームの作成</h3>
+        </div>
+      </div>
+      <div class="mission-body">
+        <!-- <div class="ref-tag">リスト8.13 [p.225]</div> -->
+        <p>
+          このTaskでは、コードを一から記述する必要はありません。事前準備で作成した
+          <code>taskapp/forms.py</code>
+          に、下記のコードをコピーして貼り付け、保存しなさい。
+        </p>
+
+        <div class="codebox">
+          <div class="codebar">
+            <span>Python · taskapp/forms.py</span>
+            <button class="copy" type="button">コピーする</button>
+          </div>
+          <pre><code>from django import forms
+from .models import Task
+
+class TaskForm(forms.ModelForm):
+    class Meta:
+        model = Task
+        fields = ['title', 'due_date']
+        labels = {
+            'title': 'タイトル',
+            'due_date': '期限',
+        }</code></pre>
+        </div>
+
+        <div class="info-box">
+          <!-- <code>widgets</code> の設定は不要です。 -->
+          <code>due_date</code> はテキスト入力欄として表示されるため、動作確認時は
+          <code>2026-12-17</code> のように <code>YYYY-MM-DD</code> 形式で入力してください。
+        </div>
+      </div>
+    </article>
+
+    <article class="mission" id="task3">
+      <div class="mission-head">
+        <div class="mission-no">03</div>
+        <div class="mission-name">
+          <small>VIEW · CLASS-BASED VIEW</small>
+          <h3>一覧表示と新規登録ビューの実装（CBV）</h3>
+        </div>
+      </div>
+      <div class="mission-body">
+        <!-- <div class="ref-tag">TaskListView：リスト7.10 [p.195]<br>
+        TaskCreateView：リスト8.1 [p.207] / リスト8.14 [p.226]</div> -->
+        <p>
+          <code>taskapp/views.py</code>
+          に、<strong>クラスベースビュー（CBV）</strong>を用いて次の2つのビュークラスを実装しなさい。
+        </p>
+
+        <h4>① タスク一覧画面：<code>TaskListView</code></h4>
+        <table class="spec">
+          <thead>
+            <tr>
+              <th>項目</th>
+              <th>指定内容</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>継承元クラス</td>
+              <td><code>ListView</code></td>
+            </tr>
+            <tr>
+              <td><code>model</code></td>
+              <td><code>models.Task</code></td>
+            </tr>
+            <tr>
+              <td><code>template_name</code></td>
+              <td><code>'taskapp/task_list.html'</code></td>
+            </tr>
+            <tr>
+              <td><code>context_object_name</code></td>
+              <td><code>'tasks'</code></td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h4>② タスク新規登録画面：<code>TaskCreateView</code></h4>
+        <table class="spec">
+          <thead>
+            <tr>
+              <th>項目</th>
+              <th>指定内容</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>継承元クラス</td>
+              <td><code>CreateView</code></td>
+            </tr>
+            <tr>
+              <td><code>model</code></td>
+              <td><code>models.Task</code></td>
+            </tr>
+            <tr>
+              <td><code>template_name</code></td>
+              <td><code>'taskapp/task_form.html'</code></td>
+            </tr>
+            <tr>
+              <td><code>form_class</code></td>
+              <td><code>TaskForm</code>（Task 2で作成したフォームを使用）</td>
+            </tr>
+            <tr>
+              <td><code>success_url</code></td>
+              <td><code>reverse_lazy('task_list')</code>（登録成功後に一覧画面へ移動）</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="notice">
+          <strong>注意：</strong>
+          <code>CreateView</code> で <code>form_class = TaskForm</code> を指定する場合、<code>fields</code>
+          は指定しないでください（両方指定するとエラーになります）。
+        </div>
+      </div>
+    </article>
+
+    <article class="mission" id="task4">
+      <div class="mission-head">
+        <div class="mission-no">04</div>
+        <div class="mission-name">
+          <small>URL ROUTING</small>
+          <h3>URLルーティングの設定</h3>
+        </div>
+      </div>
+      <div class="mission-body">
+        <!-- <div class="ref-tag">プロジェクト側：リスト2.4 [p.63] / リスト7.12 [p.197] <br>
+          アプリ側：リスト7.11 [p.196]</div> -->
+        <p>
+          プロジェクト側とアプリ側のURL設定を行い、次の構造を完成させなさい。
+        </p>
+        <div class="requirement">
+          <div>
+            <strong>プロジェクト側</strong><br />
+            <code>minitest/urls.py</code>
+            では
+            <code>include</code>
+            をインポートし、
+            <code>'tasks/'</code>
+            へのアクセスを
+            <code>taskapp.urls</code>
+            に振り分ける処理にすること。
+          </div>
+        </div>
+        <div class="requirement">
+          <div>
+            <strong>アプリ側</strong><br />
+            事前準備で作成した
+            <code>taskapp/urls.py</code>
+            に
+            <code>views.py</code>
+            で定義したクラスを呼び出す形で次の2つのURLパターンを定義すること。
+          </div>
+        </div>
+        <div class="path-card">
+          'list/' → タスク一覧画面（TaskListView）　name='task_list'
+          <br />
+          'create/' → タスク新規登録画面（TaskCreateView）　name='task_create'
+        </div>
+      </div>
+    </article>
+
+    <article class="mission" id="task5">
+      <div class="mission-head">
+        <div class="mission-no">05</div>
+        <div class="mission-name">
+          <small>DJANGO TEMPLATE</small>
+          <h3>テンプレートを完成させる</h3>
+        </div>
+      </div>
+      <div class="mission-body">
+        <!-- <div class="ref-tag">task_list側：リスト7.13 [p.198] / リスト8.4 [p.211]<br>
+        task_form側：リスト8.3 [p.210]</div> -->
+        <p>
+          このTaskでは、HTMLを一から作成する必要はありません。事前準備で作成した
+          <code>taskapp/templates/taskapp/</code>
+          フォルダ内に2つのHTMLファイルを作成して下記のコードをコピーし、
+          <strong>
+            【空欄】を適切なDjangoテンプレートタグまたはテンプレート変数に置き換えて
+          </strong>
+          完成させなさい。
+        </p>
+
+        <div class="path-card">
+          taskapp/templates/taskapp/
+          <br />
+          ├── task_list.html
+          <br />
+          └── task_form.html
+        </div>
+        <div class="notice">
+          <strong>注意：</strong>
+          フォルダの階層（<code>taskapp/templates/taskapp/</code>）を間違えないように確認してください。空欄以外のHTMLは原則として変更する必要はありません。
+        </div>
+
+        <h4>
+          ①
+          <code>task_list.html</code>
+          を完成させる
+        </h4>
+        <p>
+          次のコードを
+          <code class="inline">taskapp/templates/taskapp/task_list.html</code>
+          にコピーし、4つの空欄を完成させなさい。
+        </p>
+        <div class="codebox">
+          <div class="codebar">
+            <span>HTML / Django Template · 4 blanks</span>
+            <button class="copy" type="button">コピーする</button>
+          </div>
+          <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="ja"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;タスク一覧&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1&gt;タスク一覧&lt;/h1&gt;
+
+    &lt;a href="{% url 'task_create' %}"&gt;
+        新規登録
+    &lt;/a&gt;
+
+    &lt;hr&gt;
+
+    &lt;ul&gt;
+        <span class="blank-highlight">【空欄1：tasksから1件ずつtaskとして取り出す】</span>
+
+            &lt;li&gt;
+                <span class="blank-highlight">【空欄2：タスクのタイトル】</span>
+                -
+                期限:
+                <span class="blank-highlight">【空欄3：タスクの期限】</span>
+            &lt;/li&gt;
+
+        <span class="blank-highlight">【空欄4：ループ終了】</span>
+    &lt;/ul&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+        </div>
+
+        <h4>
+          ②
+          <code>task_form.html</code>
+          を完成させる
+        </h4>
+        <p>
+          次のコードを
+          <code class="inline">taskapp/templates/taskapp/task_form.html</code>
+          にコピーし、3つの空欄を完成させなさい。
+        </p>
+        <div class="codebox">
+          <div class="codebar">
+            <span>HTML / Django Template · 3 blanks</span>
+            <button class="copy" type="button">コピーする</button>
+          </div>
+          <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="ja"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;タスク登録&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1&gt;タスク新規登録&lt;/h1&gt;
+
+    &lt;form method="post"&gt;
+        <span class="blank-highlight">【空欄1：CSRF保護に必要な記述】</span>
+
+        <span class="blank-highlight">【空欄2：フォームをpタグ形式で表示】</span>
+
+        &lt;button type="submit"&gt;追加&lt;/button&gt;
+    &lt;/form&gt;
+
+    &lt;br&gt;
+
+    &lt;a href="<span class="blank-highlight">【空欄3：一覧画面のURLを生成】</span>"&gt;
+        一覧に戻る
+    &lt;/a&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+        </div>
+
+        <div class="info-box">
+          Task 3で指定した <code>context_object_name = 'tasks'</code> と、ここで使用するテンプレート変数・ループ処理が正しく対応していることを確認してください。
+        </div>
+      </div>
+    </article>
+
+    <section class="check-area" id="finalcheck">
+      <h2>提出前チェック</h2>
+      <p>以下の項目を満たした状態で提出してください。</p>
+      <label class="checkrow">
+        <input class="final-check" type="checkbox" />
+        <span>
+          <code>cd minitest</code>
+          で移動したうえで
+          <code>python manage.py runserver</code>
+          を実行し、エラーなくサーバーが起動する。
+        </span>
+      </label>
+      <label class="checkrow">
+        <input class="final-check" type="checkbox" />
+        <span>
+          <code>minitest/settings.py</code> の <code>LANGUAGE_CODE = 'ja'</code> と
+          <code>TIME_ZONE = 'Asia/Tokyo'</code> を設定している。
+        </span>
+      </label>
+      <label class="checkrow">
+        <input class="final-check" type="checkbox" />
+        <span>
+          Task 5の2つのテンプレートについて、すべての【空欄】をDjangoテンプレート記法で完成させている。
+        </span>
+      </label>
+      <label class="checkrow">
+        <input class="final-check" type="checkbox" />
+        <span>
+          <code>/tasks/create/</code>
+          でラベルが「タイトル」「期限」と表示され、次のテストデータを登録できる。
+        </span>
+      </label>
+      <div class="testdata">
+        <div>
+          <span>タイトル（TITLE）</span>
+          <strong>Djangoの小テスト</strong>
+        </div>
+        <div>
+          <span>期限（DUE DATE）</span>
+          <strong>2026-12-17</strong>
+        </div>
+      </div>
+      <label class="checkrow">
+        <input class="final-check" type="checkbox" />
+        <span>
+          保存後、
+          <code>/tasks/list/</code>
+          の一覧画面に「Djangoの小テスト」と、設定した期限（
+          <code>2026-12-17</code>
+          または
+          <code>2026年12月17日</code>
+          など）が表示される。
+        </span>
+      </label>
+      <label class="checkrow">
+        <input class="final-check" type="checkbox" />
+        <span>
+          <code>models.py</code>、<code>forms.py</code>、<code>views.py</code>、<code>urls.py</code>、2つのテンプレートが課題要件を満たし、実行を妨げる記述や構文エラーがない。
+        </span>
+      </label>
+      <div class="progress-wrap">
+        <div class="progress-track">
+          <div id="progressBar" class="progress-bar"></div>
+        </div>
+        <div id="progressText" class="progress-text">0 / 6</div>
+      </div>
+    </section>
+
+    <!--
+    <section class="submission-area" id="submission" aria-labelledby="submissionTitle">
+      <h2 id="submissionTitle">解答ファイル提出</h2>
+      <p class="submission-intro">
+        作業用フォルダをZIP形式に圧縮し、下のフォームから提出してください。
+      </p>
+      <p class="submission-notice">
+        送信前に、ZIPファイルに必要なファイルが含まれていることを確認してください。
+      </p>
+      <form id="uploadForm" class="upload-form">
+        <div class="form-group">
+          <label for="nameInput">お名前</label>
+          <input type="text" id="nameInput" name="name" placeholder="例）山田太郎" autocomplete="name" required />
+        </div>
+        <div class="form-group">
+          <label for="fileInput">提出ファイル（ZIP）</label>
+          <div class="file-box">
+            <input type="file" id="fileInput" name="file" accept=".zip,application/zip" required />
+            <p class="file-hint">
+              ここにZIPファイルをドラッグ＆ドロップするか、上のボタンから選択してください。
+            </p>
+            <p id="fileSelection" class="file-selection" aria-live="polite"></p>
+            <button type="button" id="clearFileButton" class="clear-file-btn" disabled>
+              選択をクリア
+            </button>
+          </div>
+        </div>
+        <button type="submit" class="upload-btn">提出する</button>
+        <p id="uploadResult" class="upload-result" role="status" aria-live="polite"></p>
+      </form>
+      <p class="submission-followup">
+        提出が完了したら手を上げて試験監督に知らせてください。エラーが表示された場合も、試験監督を呼んでください。
+      </p>
+    </section>
+    -->
+
+    <p class="footer">第5回小テスト · Django 実技試験</p>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+      // コードコピーボタン
+      const copyButtons = [...document.querySelectorAll(".copy")];
+      copyButtons.forEach((btn) =>
+        btn.addEventListener("click", async () => {
+          const text = btn
+            .closest(".codebox")
+            .querySelector("pre code").textContent;
+          try {
+            if (navigator.clipboard && window.isSecureContext) {
+              await navigator.clipboard.writeText(text);
+            } else {
+              const ta = document.createElement("textarea");
+              ta.value = text;
+              ta.style.position = "fixed";
+              ta.style.left = "-9999px";
+              document.body.appendChild(ta);
+              ta.select();
+              document.execCommand("copy");
+              ta.remove();
+            }
+            const old = btn.textContent;
+            btn.textContent = "コピー完了";
+            btn.classList.add("ok");
+            setTimeout(() => {
+              btn.textContent = old;
+              btn.classList.remove("ok");
+            }, 1200);
+          } catch (e) {
+            btn.textContent = "ERROR";
+            setTimeout(() => (btn.textContent = "コピーする"), 1200);
+          }
+        })
+      );
+
+      // 提出前チェック進捗管理
+      const checks = [...document.querySelectorAll(".final-check")];
+      const bar = document.getElementById("progressBar");
+      const ptext = document.getElementById("progressText");
+      function updateProgress() {
+        const done = checks.filter((c) => c.checked).length;
+        ptext.textContent = done + " / " + checks.length;
+        bar.style.width = (done / checks.length) * 100 + "%";
+      }
+      checks.forEach((c, i) => {
+        const key = "quiz05_rev_check_" + i;
+        c.checked = localStorage.getItem(key) === "1";
+        c.addEventListener("change", () => {
+          localStorage.setItem(key, c.checked ? "1" : "0");
+          updateProgress();
+        });
+      });
+      updateProgress();
+
+      /*
+      // 提出フォーム・ZIPドラッグ＆ドロップ
+      const uploadForm = document.getElementById("uploadForm");
+      const nameInput = document.getElementById("nameInput");
+      const fileInput = document.getElementById("fileInput");
+      const fileBox = fileInput.closest(".file-box");
+      const fileSelection = document.getElementById("fileSelection");
+      const clearFileButton = document.getElementById("clearFileButton");
+      const uploadResult = document.getElementById("uploadResult");
+      const uploadButton = uploadForm.querySelector(".upload-btn");
+
+      function updateFileSelection() {
+        fileSelection.textContent = fileInput.files[0]
+          ? "選択中: " + fileInput.files[0].name
+          : "";
+        clearFileButton.disabled = !fileInput.files.length;
+      }
+      fileInput.addEventListener("change", updateFileSelection);
+      clearFileButton.addEventListener("click", () => {
+        fileInput.value = "";
+        updateFileSelection();
+        if (uploadResult.dataset.state === "error") {
+          uploadResult.textContent = "";
+          uploadResult.dataset.state = "";
+        }
+      });
+
+      const pageDropOverlay = document.getElementById("pageDropOverlay");
+      let dragDepth = 0;
+      const isFileDrag = (event) =>
+        Array.from(event.dataTransfer?.types || []).includes("Files");
+
+      function showPageDrop() {
+        pageDropOverlay.classList.add("is-visible");
+        pageDropOverlay.setAttribute("aria-hidden", "false");
+      }
+
+      function hidePageDrop() {
+        dragDepth = 0;
+        pageDropOverlay.classList.remove("is-visible");
+        pageDropOverlay.setAttribute("aria-hidden", "true");
+        fileBox.classList.remove("dragover");
+      }
+
+      function showFileError(message) {
+        uploadResult.textContent = message;
+        uploadResult.dataset.state = "error";
+        document
+          .getElementById("submission")
+          .scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+
+      document.addEventListener("dragenter", (event) => {
+        if (!isFileDrag(event)) return;
+        event.preventDefault();
+        dragDepth += 1;
+        showPageDrop();
+      });
+
+      document.addEventListener("dragover", (event) => {
+        if (!isFileDrag(event)) return;
+        event.preventDefault();
+        event.dataTransfer.dropEffect = "copy";
+        showPageDrop();
+      });
+
+      document.addEventListener("dragleave", (event) => {
+        if (!isFileDrag(event)) return;
+        dragDepth = Math.max(0, dragDepth - 1);
+        const leftWindow =
+          event.relatedTarget == null &&
+          (event.clientX <= 0 ||
+            event.clientY <= 0 ||
+            event.clientX >= window.innerWidth ||
+            event.clientY >= window.innerHeight);
+        if (dragDepth === 0 || leftWindow) hidePageDrop();
+      });
+
+      document.addEventListener("drop", (event) => {
+        event.preventDefault();
+        hidePageDrop();
+        const files = event.dataTransfer?.files;
+        if (!files?.length) return;
+        if (files.length !== 1) {
+          showFileError("ZIPファイルを1つだけドロップしてください。");
+          return;
+        }
+        if (!files[0].name.toLowerCase().endsWith(".zip")) {
+          showFileError("ZIPファイルのみ提出できます。");
+          return;
+        }
+        const transfer = new DataTransfer();
+        transfer.items.add(files[0]);
+        fileInput.files = transfer.files;
+        fileInput.dispatchEvent(new Event("change", { bubbles: true }));
+        uploadResult.textContent =
+          "ZIPファイルを選択しました。お名前とファイル名を確認して「提出する」を押してください。";
+        uploadResult.dataset.state = "";
+        document
+          .getElementById("submission")
+          .scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+
+      window.addEventListener("blur", hidePageDrop);
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape") hidePageDrop();
+      });
+
+      uploadForm.addEventListener("submit", async (event) => {
+        event.preventDefault();
+        const name = nameInput.value.trim();
+        const file = fileInput.files[0];
+        uploadResult.dataset.state = "";
+
+        if (!name || !file) {
+          uploadResult.textContent = "お名前と提出ファイルを入力してください。";
+          uploadResult.dataset.state = "error";
+          return;
+        }
+        if (!file.name.toLowerCase().endsWith(".zip")) {
+          uploadResult.textContent = "ZIPファイルのみ提出できます。";
+          uploadResult.dataset.state = "error";
+          return;
+        }
+
+        uploadButton.disabled = true;
+        uploadResult.textContent = "送信中…（10～20秒かかる場合があります）";
+        try {
+          const base64 = await new Promise((resolve, reject) => {
+            const reader = new FileReader();
+            reader.onload = () => {
+              if (typeof reader.result !== "string") {
+                reject(new Error("ファイルを読み込めませんでした。"));
+                return;
+              }
+              resolve(reader.result.split(",")[1]);
+            };
+            reader.onerror = () =>
+              reject(new Error("ファイルを読み込めませんでした。"));
+            reader.readAsDataURL(file);
+          });
+          const formData = new FormData();
+          formData.append("name", name);
+          formData.append("file", base64);
+          formData.append("filename", file.name);
+
+          const url =
+            "https://script.google.com/macros/s/AKfycbwn6NbKk0nuqqbz62OseVa89Xjjpr-MQPVDeuIMyghQBOQf-V3YhgTPz72F5U5wpvsygQ/exec";
+          const response = await fetch(url, {
+            method: "POST",
+            body: formData,
+          });
+          const result = await response.text();
+          if (result.includes("OK")) {
+            uploadResult.textContent =
+              "提出が完了しました！お疲れさまでした。";
+            uploadForm.reset();
+            updateFileSelection();
+          } else {
+            uploadResult.textContent =
+              "エラー: " + result + "（試験監督を呼んでください）";
+            uploadResult.dataset.state = "error";
+          }
+        } catch (error) {
+          uploadResult.textContent =
+            "送信エラー: " + error.message + "（試験監督を呼んでください）";
+          uploadResult.dataset.state = "error";
+        } finally {
+          uploadButton.disabled = false;
+        }
+      });
+      */
+    })();
+  </script>
+
+  <script>
+    // 文字サイズ変更（ブラウザローカル保存のみ）
+    (() => {
+      const buttons = [...document.querySelectorAll("[data-reader-size]")];
+      const status = document.getElementById("readerSizeStatus");
+      const storageKey = "django-quiz05-text-size";
+      const allowed = new Set(["100", "115", "130"]);
+
+      function applySize(value) {
+        const size = allowed.has(String(value)) ? String(value) : "100";
+        document.documentElement.style.setProperty(
+          "--reader-scale",
+          String(Number(size) / 100)
+        );
+        buttons.forEach((button) =>
+          button.setAttribute(
+            "aria-pressed",
+            String(button.dataset.readerSize === size)
+          )
+        );
+        status.value = size + "%";
+        status.textContent = size + "%";
+        try {
+          localStorage.setItem(storageKey, size);
+        } catch (e) { }
+      }
+
+      let initial = "100";
+      try {
+        initial = localStorage.getItem(storageKey) || "100";
+      } catch (e) { }
+      applySize(initial);
+      buttons.forEach((button) =>
+        button.addEventListener("click", () =>
+          applySize(button.dataset.readerSize)
+        )
+      );
+    })();
+  </script>
+</body>
+
+</html>

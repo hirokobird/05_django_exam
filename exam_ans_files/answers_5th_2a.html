@@ -1,0 +1,550 @@
+<!doctype html>
+<html lang="ja">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>第5回小テスト Django 実技試験｜解答編</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="css/answers_5th_2a.css" />
+</head>
+
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">Django Practical Test｜MODEL ANSWER</div>
+      <nav class="nav">
+        <a href="#setup">事前準備</a>
+        <a href="#task1">Task 1</a>
+        <a href="#task2">Task 2</a>
+        <a href="#task3">Task 3</a>
+        <a href="#task4">Task 4</a>
+        <a href="#task5">Task 5</a>
+        <a href="#check">最終確認</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div class="eyebrow">DJANGO 5.2 · MODEL ANSWER</div>
+      <h1>
+        第5回小テスト
+        <br />
+        Django アプリケーション実装課題｜解答編
+      </h1>
+      <p>
+        CBV（クラスベースビュー）統一・60分版の問題編に対応した模範解答です。事前準備で用意したプロジェクトに対し、Model / ModelForm / CBV / URL / Django Template
+        を接続する一連の流れを確認できます。
+      </p>
+      <div class="badges">
+        <span class="badge">試験時間 60分</span>
+        <span class="badge">CBV（クラスベースビュー）統一</span>
+        <span class="badge">ModelForm labels 対応</span>
+        <span class="badge">Template穴埋め対応</span>
+      </div>
+    </section>
+
+    <nav class="quick">
+      <a href="#setup">事前準備</a>
+      <a href="#task1">01 Model</a>
+      <a href="#task2">02 ModelForm</a>
+      <a href="#task3">03 View (CBV)</a>
+      <a href="#task4">04 URL</a>
+      <a href="#task5">05 Template</a>
+      <a href="#check">動作確認</a>
+    </nav>
+
+    <section class="card" id="setup">
+      <div class="card-head">
+        <h2>事前準備｜プロジェクト・ファイル作成</h2>
+        <span class="score prep-badge">試験前実施</span>
+      </div>
+      <div class="card-body">
+        <p>
+          今回の試験では仮想環境を新規作成せず、授業で使用している既存の仮想環境もしくは、各PCの実環境にインストール済みのPython / Djangoを使用します。以下の手順は試験開始前に完了させておきます。
+        </p>
+
+        <h3>1. 作業用フォルダを作成し、VS Codeで開く</h3>
+        <p>任意の場所に空フォルダ
+          <code class="inline">test_202612</code>
+          を作成し、そのフォルダをVS Codeで開きます。
+        </p>
+
+        <h3>2. Djangoプロジェクトを作成</h3>
+        <div class="codebox">
+          <div class="codebar">
+            <span>Terminal</span>
+            <button class="copy" type="button">コピーする</button>
+          </div>
+          <pre><code>django-admin startproject minitest</code></pre>
+        </div>
+        <div class="info">
+          <code class="inline">django-admin</code> コマンドが使えない環境では、
+          <code class="inline">python -m django startproject minitest</code> を実行します。
+        </div>
+
+        <h3>3. プロジェクトフォルダへ移動</h3>
+        <div class="codebox">
+          <div class="codebar">
+            <span>Terminal</span>
+            <button class="copy" type="button">コピーする</button>
+          </div>
+          <pre><code>cd minitest</code></pre>
+        </div>
+        <div class="info">
+          <code class="inline">manage.py</code>
+          を使うコマンドは、以降この
+          <code class="inline">minitest</code>
+          フォルダ内で実行します。
+        </div>
+
+        <h3>4. taskapp を作成</h3>
+        <div class="codebox">
+          <div class="codebar">
+            <span>Terminal</span>
+            <button class="copy" type="button">コピーする</button>
+          </div>
+          <pre><code>python manage.py startapp taskapp</code></pre>
+        </div>
+
+        <h3>
+          5.
+          <code class="inline">INSTALLED_APPS</code>
+          へ登録
+        </h3>
+        <div class="codebox">
+          <div class="codebar">
+            <span>Python · minitest/settings.py</span>
+            <button class="copy" type="button">コピーする</button>
+          </div>
+          <pre><code>INSTALLED_APPS = [
+    # ... 既存の設定 ...
+    'taskapp',
+]</code></pre>
+        </div>
+
+        <h3>6. 言語とタイムゾーンの設定</h3>
+        <p><code class="inline">minitest/settings.py</code> の該当項目を次のように設定します。</p>
+        <div class="codebox">
+          <div class="codebar">
+            <span>Python · minitest/settings.py（抜粋）</span>
+            <button class="copy" type="button">コピーする</button>
+          </div>
+          <pre><code>LANGUAGE_CODE = 'ja'
+TIME_ZONE = 'Asia/Tokyo'</code></pre>
+        </div>
+        <div class="info">
+          <code class="inline">LANGUAGE_CODE</code> はDjangoの表示言語、
+          <code class="inline">TIME_ZONE</code> は日時処理に用いるタイムゾーンを指定します。
+          <code class="inline">'ja'</code> は文字コードの指定ではありません。
+        </div>
+
+        <h3>7. 空ファイルとテンプレート用フォルダを作成</h3>
+        <p>
+          <code class="inline">taskapp</code> 内に、空の <code class="inline">forms.py</code>・<code
+            class="inline">urls.py</code> および
+          <code class="inline">templates/taskapp/</code> フォルダを作成しておきます。
+        </p>
+
+        <h3>この時点の主な構成</h3>
+        <pre class="path">
+作業フォルダ/
+└── minitest/
+    ├── manage.py
+    ├── minitest/
+    │   ├── settings.py
+    │   └── urls.py
+    └── taskapp/
+        ├── templates/
+        │   └── taskapp/
+        ├── forms.py
+        ├── models.py
+        ├── urls.py
+        └── views.py</pre>
+      </div>
+    </section>
+
+    <section class="card" id="task1">
+      <div class="card-head">
+        <h2>Task 1｜モデルの作成とマイグレーション</h2>
+        <span class="score">15点</span>
+      </div>
+      <div class="card-body">
+        <div class="ref">参照：Chapter 7 リスト7.8 [p.192]（参考：Chapter 3 リスト3.2 [p.77]）</div>
+        <h3><code class="inline">taskapp/models.py</code></h3>
+        <div class="codebox">
+          <div class="codebar">
+            <span>Python</span>
+            <button class="copy" type="button">コピーする</button>
+          </div>
+          <pre><code>from django.db import models
+
+class Task(models.Model):
+    title = models.CharField(max_length=50)
+    due_date = models.DateField()
+    is_completed = models.BooleanField(default=False)
+
+    def __str__(self):
+        return self.title</code></pre>
+        </div>
+
+        <h3>マイグレーション</h3>
+        <div class="codebox">
+          <div class="codebar">
+            <span>Terminal</span>
+            <button class="copy" type="button">コピーする</button>
+          </div>
+          <pre><code>python manage.py makemigrations taskapp
+python manage.py migrate</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" id="task2">
+      <div class="card-head">
+        <h2>Task 2｜入力フォームの作成</h2>
+        <span class="score">15点</span>
+      </div>
+      <div class="card-body">
+        <div class="ref">参照：Chapter 8（TodoForm 作成箇所）</div>
+        <h3><code class="inline">taskapp/forms.py</code></h3>
+        <div class="codebox">
+          <div class="codebar">
+            <span>Python</span>
+            <button class="copy" type="button">コピーする</button>
+          </div>
+          <pre><code>from django import forms
+from .models import Task
+
+class TaskForm(forms.ModelForm):
+    class Meta:
+        model = Task
+        fields = ['title', 'due_date']
+        labels = {
+            'title': 'タイトル',
+            'due_date': '期限',
+        }</code></pre>
+        </div>
+        <div class="ok">
+          <strong>確認：</strong>
+          問題編では、上記のコードを <code class="inline">taskapp/forms.py</code> にコピー＆ペーストして貼り付ける形式としています。
+          <code class="inline">is_completed</code> は <code class="inline">fields</code> から除外され、
+          <code class="inline">labels</code> で画面表示用の日本語ラベルを設定しています（<code class="inline">widgets</code> の指定は不要です）。
+        </div>
+      </div>
+    </section>
+
+    <section class="card" id="task3">
+      <div class="card-head">
+        <h2>Task 3｜ビューの実装（CBV）</h2>
+        <span class="score">30点</span>
+      </div>
+      <div class="card-body">
+        <div class="ref">
+          参照：Chapter 7 リスト7.11 [p.196] / Chapter 8 リスト8.1 [p.207] / Chapter 8 リスト8.14 [p.226]
+        </div>
+        <h3><code class="inline">taskapp/views.py</code></h3>
+        <div class="codebox">
+          <div class="codebar">
+            <span>Python</span>
+            <button class="copy" type="button">コピーする</button>
+          </div>
+          <pre><code>from django.views.generic import ListView, CreateView
+from django.urls import reverse_lazy
+from . import models
+from .forms import TaskForm
+
+# ① タスク一覧画面
+class TaskListView(ListView):
+    model = models.Task
+    template_name = 'taskapp/task_list.html'
+    context_object_name = 'tasks'
+
+# ② タスク新規登録画面
+class TaskCreateView(CreateView):
+    model = models.Task
+    template_name = 'taskapp/task_form.html'
+    form_class = TaskForm
+    success_url = reverse_lazy('task_list')</code></pre>
+        </div>
+        <div class="ok">
+          <code class="inline">context_object_name = 'tasks'</code> と
+          <code class="inline">form_class = TaskForm</code> が問題編の指定に対応しています。
+          <code class="inline">fields</code> は指定しません。
+        </div>
+        <div class="info">
+          <strong>補足：</strong>
+          モデルのインポートを <code class="inline">from .models import Task</code> として
+          <code class="inline">model = Task</code> と記述した場合も正解です。
+        </div>
+      </div>
+    </section>
+
+    <section class="card" id="task4">
+      <div class="card-head">
+        <h2>Task 4｜URLルーティング</h2>
+        <span class="score">15点</span>
+      </div>
+      <div class="card-body">
+        <h3>
+          プロジェクト側｜
+          <code class="inline">minitest/urls.py</code>
+        </h3>
+        <div class="ref">参照：Chapter 7 リスト7.12 [p.197]（参考：Chapter 2 リスト2.4 [p.63]）</div>
+        <div class="codebox">
+          <div class="codebar">
+            <span>Python</span>
+            <button class="copy" type="button">コピーする</button>
+          </div>
+          <pre><code>from django.contrib import admin
+from django.urls import path, include
+
+urlpatterns = [
+    path('admin/', admin.site.urls),
+    path('tasks/', include('taskapp.urls')),
+]</code></pre>
+        </div>
+
+        <h3>
+          アプリ側｜
+          <code class="inline">taskapp/urls.py</code>
+        </h3>
+        <div class="ref">参照：Chapter 8（todoapp/urls.py）（参考：Chapter 2 リスト2.3 [p.62]）</div>
+        <div class="codebox">
+          <div class="codebar">
+            <span>Python</span>
+            <button class="copy" type="button">コピーする</button>
+          </div>
+          <pre><code>from django.urls import path
+from . import views
+
+urlpatterns = [
+    path('list/', views.TaskListView.as_view(), name='task_list'),
+    path('create/', views.TaskCreateView.as_view(), name='task_create'),
+]</code></pre>
+        </div>
+
+        <pre class="path">
+/tasks/list/     → タスク一覧画面（TaskListView）
+/tasks/create/   → タスク新規登録画面（TaskCreateView）</pre>
+      </div>
+    </section>
+
+    <section class="card" id="task5">
+      <div class="card-head">
+        <h2>Task 5｜テンプレートを完成させる</h2>
+        <span class="score">25点</span>
+      </div>
+      <div class="card-body">
+        <div class="ref">参照：Chapter 7〜8（todo_list.html / todo_create.html）</div>
+        <p>
+          問題編では、HTML全体を一から作成するのではなく、指定された【空欄】をDjangoテンプレート記法で補完します。
+        </p>
+
+        <div class="answers">
+          <div class="answer-box">
+            <h4>
+              <code class="inline">task_list.html</code>
+              ｜4つの空欄
+            </h4>
+            <pre><code>空欄1  →  {% for task in tasks %}
+空欄2  →  {{ task.title }}
+空欄3  →  {{ task.due_date }}
+空欄4  →  {% endfor %}</code></pre>
+          </div>
+          <div class="answer-box">
+            <h4>
+              <code class="inline">task_form.html</code>
+              ｜3つの空欄
+            </h4>
+            <pre><code>空欄1  →  {% csrf_token %}
+空欄2  →  {{ form.as_p }}
+空欄3  →  {% url 'task_list' %}</code></pre>
+          </div>
+        </div>
+
+        <h3>
+          完成形①｜
+          <code class="inline">task_list.html</code>
+        </h3>
+        <div class="codebox">
+          <div class="codebar">
+            <span>HTML / Django Template</span>
+            <button class="copy" type="button">コピーする</button>
+          </div>
+          <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="ja"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;タスク一覧&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1&gt;タスク一覧&lt;/h1&gt;
+
+    &lt;a href="{% url 'task_create' %}"&gt;
+        新規登録
+    &lt;/a&gt;
+
+    &lt;hr&gt;
+
+    &lt;ul&gt;
+        {% for task in tasks %}
+
+            &lt;li&gt;
+                {{ task.title }}
+                -
+                期限:
+                {{ task.due_date }}
+            &lt;/li&gt;
+
+        {% endfor %}
+    &lt;/ul&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+        </div>
+
+        <div class="ok">
+          <code class="inline">{% for task in tasks %}</code>
+          の <code class="inline">tasks</code> は、Task 3の <code class="inline">TaskListView</code> で指定した
+          <code class="inline">context_object_name = 'tasks'</code> に対応します。
+        </div>
+
+        <div class="note">
+          <strong>日付表示：</strong>
+          <code class="inline">{{ task.due_date }}</code>
+          の表示形式は環境・テンプレート記述によって
+          <code class="inline">2026-12-17</code> や <code class="inline">2026年12月17日</code>
+          などになり得ます。問題編では表示形式そのものは採点対象としていません。
+        </div>
+
+        <h3>
+          完成形②｜
+          <code class="inline">task_form.html</code>
+        </h3>
+        <div class="codebox">
+          <div class="codebar">
+            <span>HTML / Django Template</span>
+            <button class="copy" type="button">コピーする</button>
+          </div>
+          <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="ja"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;タスク登録&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1&gt;タスク新規登録&lt;/h1&gt;
+
+    &lt;form method="post"&gt;
+        {% csrf_token %}
+
+        {{ form.as_p }}
+
+        &lt;button type="submit"&gt;追加&lt;/button&gt;
+    &lt;/form&gt;
+
+    &lt;br&gt;
+
+    &lt;a href="{% url 'task_list' %}"&gt;
+        一覧に戻る
+    &lt;/a&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+        </div>
+
+        <div class="info">
+          <code class="inline">{{ form.as_p }}</code>
+          は、Task 3の <code class="inline">CreateView</code> から渡されたフォーム（<code class="inline">form</code>）を表示します。
+          <code class="inline">{% csrf_token %}</code>
+          はPOSTフォームで必要なCSRF保護です。
+        </div>
+      </div>
+    </section>
+
+    <section class="card" id="check">
+      <div class="card-head">
+        <h2>最終動作確認</h2>
+        <span class="score">採点確認</span>
+      </div>
+      <div class="card-body">
+        <div class="checks">
+          <div class="check">
+            <span class="dot">✓</span>
+            <div>
+              事前準備のフォルダ・ファイル構成（<code class="inline">forms.py</code>、<code class="inline">urls.py</code>、<code
+                class="inline">templates/taskapp/</code>）および <code class="inline">LANGUAGE_CODE = 'ja'</code>、<code
+                class="inline">TIME_ZONE = 'Asia/Tokyo'</code> が設定されている。
+            </div>
+          </div>
+          <div class="check">
+            <span class="dot">✓</span>
+            <div>
+              <code class="inline">python manage.py check</code> で重大な構成エラーが出ない。
+            </div>
+          </div>
+          <div class="check">
+            <span class="dot">✓</span>
+            <div>
+              <code class="inline">python manage.py runserver</code> でサーバーが起動する。
+            </div>
+          </div>
+          <div class="check">
+            <span class="dot">✓</span>
+            <div>
+              <code class="inline">/tasks/create/</code> を開くと、入力項目のラベルが「タイトル」「期限」と表示され、タイトル「Djangoの小テスト」、期限 <code
+                class="inline">2026-12-17</code> を登録できる。
+            </div>
+          </div>
+          <div class="check">
+            <span class="dot">✓</span>
+            <div>
+              保存後、<code class="inline">/tasks/list/</code> に移動し、登録したタイトルと期限が表示される。
+            </div>
+          </div>
+          <div class="check">
+            <span class="dot">✓</span>
+            <div>
+              一覧画面の「新規登録」リンクから <code class="inline">/tasks/create/</code> へ移動でき、登録画面の「一覧に戻る」リンクから <code
+                class="inline">/tasks/list/</code> へ戻れる。
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <p class="footer">第5回小テスト · Django 実技試験 · 解答編</p>
+  </main>
+
+  <script>
+    document.querySelectorAll(".copy").forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        const code = btn.closest(".codebox").querySelector("pre code").textContent;
+        const old = btn.textContent;
+        try {
+          if (navigator.clipboard && window.isSecureContext) {
+            await navigator.clipboard.writeText(code);
+          } else {
+            const ta = document.createElement("textarea");
+            ta.value = code;
+            ta.style.position = "fixed";
+            ta.style.left = "-9999px";
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand("copy");
+            ta.remove();
+          }
+          btn.textContent = "コピー完了";
+        } catch (e) {
+          btn.textContent = "ERROR";
+        }
+        setTimeout(() => (btn.textContent = old), 1300);
+      });
+    });
+  </script>
+</body>
+
+</html>
